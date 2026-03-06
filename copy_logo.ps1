@@ -1,0 +1,1 @@
+Copy-Item "C:\Users\Yvess\.gemini\antigravity\brain\c2c03247-e57c-46d3-a04c-aa0bb64ea928\uploaded_media_1772679730871.img" -Destination "C:\Users\Yvess\Documents\Techno-Whisper\assets\logo-gold.png" -Force

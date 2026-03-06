@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Liquid Metal Test</title>
+    <style>
+        body {
+            background: #111;
+            display: grid;
+            place-items: center;
+            min-height: 100vh;
+            margin: 0;
+            font-family: sans-serif;
+        }
+
+        .liquid-btn {
+            position: relative;
+            padding: 1rem 2.5rem;
+            font-size: 1.1rem;
+            font-weight: 600;
+            border-radius: 50px;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            color: #fff;
+            border: 1px solid rgba(212, 175, 55, 0.4);
+            overflow: hidden;
+            /* Invert and sepia to turn the default blue/red metal into gold/dark metal */
+            filter: sepia(1) hue-rotate(5deg) saturate(300%) contrast(1.2);
+            box-shadow: 0 0 20px rgba(212, 175, 55, 0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .liquid-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 30px rgba(212, 175, 55, 0.4);
+        }
+
+        .liquid-canvas-container {
+            position: absolute;
+            top: -50px;
+            left: -50px;
+            right: -50px;
+            bottom: -50px;
+            pointer-events: none;
+            z-index: 0;
+            mix-blend-mode: screen;
+            /* Or normal depending on desired look */
+            opacity: 0.8;
+        }
+
+        .liquid-canvas-container canvas {
+            width: 100% !important;
+            height: 100% !important;
+        }
+
+        .liquid-text {
+            position: relative;
+            z-index: 10;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.8);
+            letter-spacing: 0.5px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <a href="#" class="liquid-btn" id="nav-btn">
+        <div class="liquid-canvas-container" id="liquid-canvas-nav"></div>
+        <span class="liquid-text">Get a Quote</span>
+    </a>
+
+    <script type="module">
+        import { liquidMetalFragmentShader, ShaderMount } from "https://esm.sh/@paper-design/shaders";
+
+        // Initialize on Nav Button
+        const containerNav = document.getElementById("liquid-canvas-nav");
+        if (containerNav) {
+            new ShaderMount(
+                containerNav,
+                liquidMetalFragmentShader,
+                {
+                    u_repetition: 1.5,
+                    u_softness: 0.5,
+                    u_shiftRed: 0.3,
+                    u_shiftBlue: 0.3,
+                    u_distortion: 0.1,
+                    u_contour: 0.2,
+                    u_angle: 100,
+                    u_scale: 1.5,
+                    u_shape: 1, // Change from 0 to 1 for generic rectangle/fluid vs specific icon
+                    u_offsetX: 0.1,
+                    u_offsetY: -0.1
+                },
+                undefined,
+                0.6
+            );
+        }
+    </script>
+</body>
+
+</html>

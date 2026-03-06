@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#d4af37">
+
+    <!-- Security Headers -->
+    <meta http-equiv="X-Frame-Options" content="DENY">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta http-equiv="Content-Security-Policy" content="frame-ancestors 'none'; object-src 'none';">
+
+    <title>Techno-Whisper | Premium Electronics Repair</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <!-- SVG FILTERS FOR SERVICE CARDS -->
+    <svg class="svg-container svg-hidden-defs" aria-hidden="true">
+        <defs>
+            <filter id="svg-turbulence-border" colorInterpolationFilters="sRGB" x="-20%" y="-20%" width="140%"
+                height="140%">
+                <feTurbulence type="turbulence" baseFrequency="0.02" numOctaves="10" result="noise1" seed="1" />
+                <feOffset in="noise1" dx="0" dy="0" result="offsetNoise1">
+                    <animate attributeName="dy" values="700; 0" dur="6s" repeatCount="indefinite" calcMode="linear" />
+                </feOffset>
+
+                <feTurbulence type="turbulence" baseFrequency="0.02" numOctaves="10" result="noise2" seed="1" />
+                <feOffset in="noise2" dx="0" dy="0" result="offsetNoise2">
+                    <animate attributeName="dy" values="0; -700" dur="6s" repeatCount="indefinite" calcMode="linear" />
+                </feOffset>
+
+                <feTurbulence type="turbulence" baseFrequency="0.02" numOctaves="10" result="noise1" seed="2" />
+                <feOffset in="noise1" dx="0" dy="0" result="offsetNoise3">
+                    <animate attributeName="dx" values="490; 0" dur="6s" repeatCount="indefinite" calcMode="linear" />
+                </feOffset>
+
+                <feTurbulence type="turbulence" baseFrequency="0.02" numOctaves="10" result="noise2" seed="2" />
+                <feOffset in="noise2" dx="0" dy="0" result="offsetNoise4">
+                    <animate attributeName="dx" values="0; -490" dur="6s" repeatCount="indefinite" calcMode="linear" />
+                </feOffset>
+
+                <feComposite in="offsetNoise1" in2="offsetNoise2" result="part1" />
+                <feComposite in="offsetNoise3" in2="offsetNoise4" result="part2" />
+                <feBlend in="part1" in2="part2" mode="color-dodge" result="combinedNoise" />
+
+                <feDisplacementMap in="SourceGraphic" in2="combinedNoise" scale="20" xChannelSelector="R"
+                    yChannelSelector="B" />
+            </filter>
+        </defs>
+    </svg>
+
+    <!-- STICKY NAVIGATION -->
+    <nav class="sticky-nav">
+        <div class="nav-content">
+            <div class="nav-logo">
+                <canvas id="nav-logo-canvas" class="nav-logo-img" aria-label="TW Logo"></canvas>
+                <span class="logo-text">Techno Whisper</span>
+            </div>
+            <div class="nav-links">
+                <a href="#services">Services</a>
+                <a href="#reviews">Reviews</a>
+            </div>
+            <div class="nav-cta">
+                <a href="#" onclick="openQuoteModal(); return false;" class="glass-btn" id="nav-btn-glass">
+                    <span class="shimmer"></span>
+                    <span class="text">Get a Quote</span>
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- HERO SECTION -->
+    <header class="hero" id="home">
+        <!-- New WebGL Nebula Background -->
+        <canvas id="hero-nebula-canvas"></canvas>
+
+        <div class="hero-content">
+            <!-- Animated Logo Container -->
+            <div class="logo-container">
+                <!-- Keep existing 3D spinning logo -->
+                <canvas id="animated-logo" class="hero-image" width="300" height="300"></canvas>
+            </div>
+
+            <h1 class="main-headline">Your Tech, <span class="gold-text">Restored</span> to a Whisper.</h1>
+            <p class="sub-headline">Expert repairs for iPhones, Androids, Laptops, and Tablets.<br>From shattered
+                screens to logic board surgery—we bring your devices back to life.</p>
+
+            <div class="cta-group">
+                <button class="glass-btn" id="hero-btn-quote" onclick="openQuoteModal()">
+                    <span class="shimmer"></span>
+                    <span class="text">Get a Quote</span>
+                </button>
+                <a href="#" onclick="openContactWhatsApp(); return false;" class="glass-btn" id="hero-btn-glass"
+                    rel="noopener noreferrer">
+                    <span class="shimmer"></span>
+                    <span class="text">Contact Us</span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- WHY CHOOSE US BANNER (Trust Signals) -->
+    <section class="trust-banner">
+        <div class="trust-container">
+            <div class="trust-item">
+                <div class="trust-icon">⚡</div>
+                <h3>Fast Turnaround</h3>
+                <p>Most repairs completed same-day.</p>
+            </div>
+            <div class="trust-item">
+                <div class="trust-icon">🛡️</div>
+                <h3>Quality Parts</h3>
+                <p>Premium OEM-grade components.</p>
+            </div>
+            <div class="trust-item">
+                <div class="trust-icon">🤝</div>
+                <h3>90-Day Guarantee</h3>
+                <p>Peace of mind on every fix.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- SERVICES SECTION -->
+    <section class="services" id="services">
+        <div class="services-container">
+            <h2 class="section-title">Our Repair Specialties</h2>
+            <div class="services-grid">
+                <!-- Service 1 -->
+                <div class="service-item animated-card">
+                    <div class="card-glow-bg"></div>
+                    <div class="card-inner-container">
+                        <div class="card-border-frame">
+                            <div class="card-turbulent-border"></div>
+                        </div>
+                        <div class="card-content">
+                            <div class="service-icon-wrapper">
+                                <div class="service-icon">📱</div>
+                            </div>
+                            <h3>Phone & Tablet Rescue</h3>
+                            <p>Flawless glass and LCD replacements for all major brands. Bringing your device back to
+                                brand new.</p>
+                        </div>
+                    </div>
+                </div>
+                <!-- Service 2 -->
+                <div class="service-item animated-card">
+                    <div class="card-glow-bg"></div>
+                    <div class="card-inner-container">
+                        <div class="card-border-frame">
+                            <div class="card-turbulent-border"></div>
+                        </div>
+                        <div class="card-content">
+                            <div class="service-icon-wrapper">
+                                <div class="service-icon">🔋</div>
+                            </div>
+                            <h3>Battery & Power Fixes</h3>
+                            <p>Dying fast or not turning on? We provide rapid battery replacements and precision
+                                charging
+                                port repairs.</p>
+                        </div>
+                    </div>
+                </div>
+                <!-- Service 3 -->
+                <div class="service-item animated-card">
+                    <div class="card-glow-bg"></div>
+                    <div class="card-inner-container">
+                        <div class="card-border-frame">
+                            <div class="card-turbulent-border"></div>
+                        </div>
+                        <div class="card-content">
+                            <div class="service-icon-wrapper">
+                                <div class="service-icon">💻</div>
+                            </div>
+                            <h3>Laptop Repair Solutions</h3>
+                            <p>Screen replacements, keyboard fixes, and data recovery for MacBooks and Windows laptops.
+                            </p>
+                            <span class="service-badge">Mobile & Laptop Only</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CUSTOMER REVIEWS SECTION -->
+    <section class="reviews" id="reviews">
+        <div class="reviews-container">
+            <h2 class="section-title">Don't just take our word for it</h2>
+
+            <div class="reviews-grid">
+                <!-- Review 1 -->
+                <div class="review-card">
+                    <div class="stars">★★★★★</div>
+                    <p class="review-text">"Completely shattered my iPhone screen. Techno Whisper had it looking brand
+                        new in under an hour. Highly recommend!"</p>
+                    <p class="reviewer-name">- Sarah M.</p>
+                </div>
+
+                <!-- Review 2 -->
+                <div class="review-card">
+                    <div class="stars">★★★★★</div>
+                    <p class="review-text">"Thought my laptop was dead after spilling coffee on it. They saved all my
+                        data and replaced the motherboard. Life savers."</p>
+                    <p class="reviewer-name">- David L.</p>
+                </div>
+
+                <!-- Review 3 -->
+                <div class="review-card">
+                    <div class="stars">★★★★★</div>
+                    <p class="review-text">"Fast, friendly, and fairly priced. Fixed my Samsung charging port while I
+                        waited. Great service."</p>
+                    <p class="reviewer-name">- Michael T.</p>
+                </div>
+            </div>
+
+            <div class="reviews-cta">
+                <a href="#" class="cta-button google-review-btn" target="_blank" rel="noopener noreferrer">
+                    <span class="google-icon">G</span> Leave a Review on Google
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- PREMIUM FOOTER -->
+    <footer class="site-footer">
+        <div class="footer-glow"></div>
+        <div class="footer-content">
+            <div class="footer-brand">
+                <canvas id="footer-logo-canvas" class="footer-logo-img" aria-label="TW Logo"></canvas>
+                <span class="footer-title">Techno Whisper</span>
+            </div>
+            <div class="footer-links">
+                <div class="footer-column">
+                    <h4>Services</h4>
+                    <a href="#services">iPhone Repair</a>
+                    <a href="#services">Laptop Repair</a>
+                    <a href="#services">Data Recovery</a>
+                </div>
+                <div class="footer-column">
+                    <h4>Company</h4>
+                    <a href="#reviews">Reviews</a>
+                    <a href="#" onclick="openQuoteModal(); return false;">Get a Quote</a>
+                </div>
+                <div class="footer-column">
+                    <h4>Contact</h4>
+                    <a href="https://wa.me/13435758084" target="_blank" rel="noopener noreferrer">WhatsApp Us</a>
+                    <p class="footer-text-muted">Ottawa, ON</p>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 Techno Whisper. Expert Device Repair.</p>
+        </div>
+    </footer>
+
+    <!-- WHATSAPP QUOTE MODAL -->
+    <div id="quoteModal" class="modal">
+        <div class="modal-bg-blobs"></div>
+        <div class="modal-content">
+            <div class="color-splash"></div>
+            <span class="close-btn" onclick="closeQuoteModal()">&times;</span>
+            <h2 class="modal-title"><span>Request</span> <span>a</span> <span>Quote</span></h2>
+            <p class="modal-subtitle">Tell us what's wrong, and we'll text you back with an estimate via WhatsApp.</p>
+
+            <div class="divider"></div>
+            <div class="accent-dot"></div>
+            <form id="quoteForm" onsubmit="generateWhatsAppLink(event)">
+                <div class="form-group">
+                    <label for="make">Device Make (e.g., Apple, Samsung)</label>
+                    <input type="text" id="make" required>
+                </div>
+                <div class="form-group">
+                    <label for="model">Device Model (e.g., iPhone 13 Pro Max)</label>
+                    <input type="text" id="model" required>
+                </div>
+                <div class="form-group checkbox-group-container">
+                    <label>What's the Issue? (Select all that apply)</label>
+                    <div class="checkbox-group">
+                        <label class="custom-checkbox">
+                            <input type="checkbox" name="issue_type" value="Broken Screen">
+                            <span class="checkmark"></span>
+                            Broken Screen
+                        </label>
+                        <label class="custom-checkbox">
+                            <input type="checkbox" name="issue_type" value="Battery">
+                            <span class="checkmark"></span>
+                            Battery
+                        </label>
+                        <label class="custom-checkbox">
+                            <input type="checkbox" name="issue_type" value="Back Glass">
+                            <span class="checkmark"></span>
+                            Back Glass
+                        </label>
+                        <label class="custom-checkbox">
+                            <input type="checkbox" name="issue_type" value="Other" id="other-checkbox">
+                            <span class="checkmark"></span>
+                            Other
+                        </label>
+                    </div>
+                </div>
+                <div class="form-group" id="description-group">
+                    <label for="issue">Describe the Issue</label>
+                    <textarea id="issue" rows="4"
+                        placeholder="e.g., Screen is cracked and battery dies quickly."></textarea>
+                </div>
+                <button type="submit" class="glass-btn" id="wa-submit-btn">
+                    <span class="shimmer"></span>
+                    <span class="text">Send Request</span>
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- GSAP for Animations -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+
+    <!-- MAIN SCRIPT -->
+    <script src="main.js"></script>
+
+    <!-- WEBGL NEBULA SHADERS -->
+    <script id="vertexShader" type="x-shader/x-vertex">
+        attribute vec2 position;
+       
+        void main() {
+            gl_Position = vec4(position, 0.0, 1.0);
+        }
+    </script>
+    <script id="fragmentShader" type="x-shader/x-fragment">
+        precision highp float;
+       
+        uniform float uTime;
+        uniform vec2 uResolution;
+        uniform vec2 uMouse;
+       
+        #define PI 3.14159265359
+        #define TAU 6.28318530718
+        #define MAX_STEPS 80
+        #define MAX_DIST 50.0
+        #define SURF_DIST 0.001
+       
+        float hash(float n) {
+            return fract(sin(n) * 43758.5453123);
+        }
+       
+        mat2 rot(float a) {
+            float s = sin(a);
+            float c = cos(a);
+            return mat2(c, -s, s, c);
+        }
+       
+        float sdSphere(vec3 p, float r) {
+            return length(p) - r;
+        }
+       
+        float sdBox(vec3 p, vec3 b) {
+            vec3 q = abs(p) - b;
+            return length(max(q, 0.0)) + min(max(q.x, max(q.y, q.z)), 0.0);
+        }
+       
+        float sdOctahedron(vec3 p, float s) {
+            p = abs(p);
+            float m = p.x + p.y + p.z - s;
+            vec3 q;
+            if(3.0 * p.x < m) q = p.xyz;
+            else if(3.0 * p.y < m) q = p.yzx;
+            else if(3.0 * p.z < m) q = p.zxy;
+            else return m * 0.57735027;
+           
+            float k = clamp(0.5 * (q.z - q.y + s), 0.0, s);
+            return length(vec3(q.x, q.y - s + k, q.z - k));
+        }
+       
+        float sdTriPrism(vec3 p, vec2 h) {
+            vec3 q = abs(p);
+            return max(q.z - h.y, max(q.x * 0.866025 + p.y * 0.5, -p.y) - h.x * 0.5);
+        }
+       
+        float smin(float a, float b, float k) {
+            float h = clamp(0.5 + 0.5 * (b - a) / k, 0.0, 1.0);
+            return mix(b, a, h) - k * h * (1.0 - h);
+        }
+       
+        float smax(float a, float b, float k) {
+            return -smin(-a, -b, k);
+        }
+       
+        float map(vec3 p) {
+            vec3 op = p;
+           
+            vec2 m = (uMouse - 0.5) * 2.5;
+            p.xy += m * 0.4;
+           
+            p.xz *= rot(uTime * 0.12);
+            p.xy *= rot(uTime * 0.08);
+           
+            float d = 100.0;
+           
+            vec3 p1 = p;
+            p1.yz *= rot(uTime * 0.15);
+           
+            float core_distort = sin(p1.x * 3.0 + uTime) * sin(p1.y * 3.0 + uTime) * sin(p1.z * 3.0 + uTime) * 0.1;
+            float core = sdOctahedron(p1, 1.6) + core_distort;
+           
+            vec3 p2 = p1;
+            p2.xy *= rot(PI * 0.25 + uTime * 0.2);
+            float prism = sdTriPrism(p2, vec2(1.4, 2.0));
+            core = smax(core, -prism, 0.2);
+           
+            d = core;
+           
+            float k_blend = 0.2 + 0.15 * (0.5 + 0.5 * sin(uTime * 1.5));
+           
+            for(int i = 0; i < 4; i++) {
+                float fi = float(i);
+                // MODIFIED: Shift the starting angle and adjust rotation speed
+                float angle = fi * TAU / 4.0 + uTime * 0.5 + PI / 4.0; 
+               
+                // MODIFIED: Make radius start near 0 for the first satellite at T=0
+                // We use a modified sine wave so that when uTime=0 and i=0, radius is ~0
+                // This places one satellite perfectly in the center on load.
+                float radiusOffset = (fi == 0.0) ? sin(uTime * 0.8) * 3.0 : 3.0 + 0.3 * sin(uTime * 0.4 + fi);
+                float radius = abs(radiusOffset);
+               
+                vec3 pos = vec3(
+                    cos(angle) * radius,
+                    sin(angle * 0.7) * 1.0,
+                    sin(angle) * radius
+                );
+               
+                vec3 po = p - pos;
+                po.xy *= rot(uTime * 0.5 + fi);
+               
+                float sat_distort = sin(po.x * 5.0 + fi) * sin(po.y * 5.0 + fi) * sin(po.z * 5.0 + fi) * 0.05;
+                float satellite = sdOctahedron(po, 0.4) + sat_distort;
+               
+                d = smin(d, satellite, k_blend);
+            }
+           
+            return d;
+        }
+       
+        vec3 getNormal(vec3 p) {
+            vec2 e = vec2(0.001, 0.0);
+            return normalize(vec3(
+                map(p + e.xyy) - map(p - e.xyy),
+                map(p + e.yxy) - map(p - e.yxy),
+                map(p + e.yyx) - map(p - e.yyx)
+            ));
+        }
+       
+        float raymarch(vec3 ro, vec3 rd) {
+            float t = 0.0;
+            for(int i = 0; i < MAX_STEPS; i++) {
+                vec3 p = ro + rd * t;
+                float d = map(p);
+                if(abs(d) < SURF_DIST || t > MAX_DIST) break;
+                t += d * 0.7;
+            }
+            return t;
+        }
+       
+        vec3 getBackground(vec3 rd) {
+            float stars = 0.0;
+            vec3 p = rd * 100.0;
+            float h = hash(dot(p, vec3(12.9898, 78.233, 54.53)));
+            if(h > 0.98) stars = pow(h - 0.98, 10.0) * 20.0;
+            
+            // MODIFIED FOR GOLDEN THEME
+            vec3 nebula = vec3(0.0);
+            // Replace purple with warm orange/gold
+            nebula += vec3(0.5, 0.3, 0.1) * pow(max(0.0, sin(rd.x * 2.0 + uTime * 0.1)), 3.0) * 0.2;
+            // Replace blue with deeper bronze/yellow
+            nebula += vec3(0.3, 0.2, 0.05) * pow(max(0.0, sin(rd.y * 2.5 + uTime * 0.05)), 3.0) * 0.2;
+           
+            return stars + nebula;
+        }
+       
+        void main() {
+            vec2 uv = (gl_FragCoord.xy - 0.5 * uResolution) / min(uResolution.x, uResolution.y);
+           
+            vec2 m = (uMouse - 0.5) * 0.5;
+            vec3 ro = vec3(m.x * 2.0, m.y * 2.0, 5.5);
+            vec3 rd = normalize(vec3(uv, -1.0));
+           
+            rd.xy *= rot(m.x * 0.2);
+            rd.yz *= rot(m.y * 0.2);
+           
+            float t = raymarch(ro, rd);
+           
+            vec3 color = vec3(0.0);
+           
+            if(t < MAX_DIST) {
+                vec3 p = ro + rd * t;
+                vec3 normal = getNormal(p);
+               
+                vec3 viewDir = normalize(ro - p);
+               
+                float fresnel = pow(1.0 - max(dot(viewDir, normal), 0.0), 3.0);
+               
+                float ior = 1.5;
+                vec3 refractDir = refract(rd, normal, 1.0 / ior);
+               
+                if(length(refractDir) > 0.0) {
+                    float t2 = raymarch(p - normal * 0.01, refractDir);
+                   
+                    if(t2 < MAX_DIST) {
+                        vec3 p2 = p - normal * 0.01 + refractDir * t2;
+                        vec3 normal2 = getNormal(p2);
+                       
+                        vec3 r = refract(refractDir, -normal2, ior - 0.2);
+                        vec3 g = refract(refractDir, -normal2, ior);
+                        vec3 b = refract(refractDir, -normal2, ior + 0.2);
+                       
+                        // MODIFIED FOR GOLD THEME
+                        vec3 bgR = getBackground(r) * vec3(1.4, 1.2, 0.5);
+                        vec3 bgG = getBackground(g) * vec3(1.2, 1.0, 0.4);
+                        vec3 bgB = getBackground(b) * vec3(1.0, 0.8, 0.2);
+                       
+                        color = vec3(bgR.x, bgG.y, bgB.z);
+                        color = pow(color, vec3(0.7)) * 5.0;
+                       
+                    } else {
+                        color = getBackground(refractDir) * 2.0;
+                    }
+                }
+               
+                vec3 lightDir = normalize(vec3(1.0, 1.0, -1.0));
+                vec3 halfDir = normalize(lightDir + viewDir);
+                float spec = pow(max(dot(normal, halfDir), 0.0), 150.0);
+                // MODIFIED: White specular highlight tinted slightly warm
+                color += spec * vec3(1.0, 0.95, 0.8) * 3.5;
+               
+                // MODIFIED FOR GOLD FRESNEL
+                vec3 fresnelColor = vec3(
+                    0.8 + 0.2 * sin(fresnel * TAU + uTime),
+                    0.6 + 0.2 * sin(fresnel * TAU + uTime + TAU / 6.0),
+                    0.2 + 0.2 * sin(fresnel * TAU + uTime + TAU / 3.0)
+                );
+                color += fresnel * fresnelColor * 1.2;
+               
+                float edge = pow(1.0 - abs(dot(viewDir, normal)), 4.0);
+                // MODIFIED: Golden edge glow Instead of Blue
+                color += edge * vec3(1.0, 0.8, 0.3) * 0.7;
+               
+                float sss = pow(max(dot(-normal, lightDir), 0.0), 2.0);
+                // MODIFIED: Subsurface scattering tint to warm gold
+                color += sss * vec3(1.0, 0.7, 0.2) * 0.5;
+               
+            } else {
+                color = getBackground(rd);
+            }
+           
+            float vignette = 1.0 - length(uv) * 0.4;
+            vignette = smoothstep(0.3, 1.0, vignette);
+            color *= vignette;
+           
+            color *= vec3(0.96, 0.99, 1.06);
+           
+            color = pow(color, vec3(0.88));
+            color *= 1.12;
+           
+            gl_FragColor = vec4(color, 1.0);
+        }
+    </script>
+</body>
+
+</html>
