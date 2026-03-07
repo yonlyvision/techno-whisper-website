@@ -93,7 +93,7 @@
                     <span class="shimmer"></span>
                     <span class="text">Get a Quote</span>
                 </button>
-                <a href="#" onclick="openContactWhatsApp(); return false;" class="glass-btn" id="hero-btn-glass"
+                <a href="#" onclick="openContactModal(); return false;" class="glass-btn" id="hero-btn-glass"
                     rel="noopener noreferrer">
                     <span class="shimmer"></span>
                     <span class="text">Contact Us</span>
@@ -101,6 +101,45 @@
             </div>
         </div>
     </header>
+
+    <!-- TRUSTED BRANDS MARQUEE -->
+    <section class="brands-marquee-section">
+        <div class="marquee-label">TRUSTED TO REPAIR</div>
+        <div class="marquee-container">
+            <div class="marquee-content">
+                <!-- Group 1 -->
+                <span class="brand-item">Apple</span>
+                <span class="brand-dot">•</span>
+                <span class="brand-item">Samsung</span>
+                <span class="brand-dot">•</span>
+                <span class="brand-item">Google</span>
+                <span class="brand-dot">•</span>
+                <span class="brand-item">Microsoft</span>
+                <span class="brand-dot">•</span>
+                <span class="brand-item">Dell</span>
+                <span class="brand-dot">•</span>
+                <span class="brand-item">HP</span>
+                <span class="brand-dot">•</span>
+                <span class="brand-item">Lenovo</span>
+                <span class="brand-dot">•</span>
+                <!-- Group 2 (Duplicate for Infinite Loop) -->
+                <span class="brand-item">Apple</span>
+                <span class="brand-dot">•</span>
+                <span class="brand-item">Samsung</span>
+                <span class="brand-dot">•</span>
+                <span class="brand-item">Google</span>
+                <span class="brand-dot">•</span>
+                <span class="brand-item">Microsoft</span>
+                <span class="brand-dot">•</span>
+                <span class="brand-item">Dell</span>
+                <span class="brand-dot">•</span>
+                <span class="brand-item">HP</span>
+                <span class="brand-dot">•</span>
+                <span class="brand-item">Lenovo</span>
+                <span class="brand-dot">•</span>
+            </div>
+        </div>
+    </section>
 
     <!-- WHY CHOOSE US BANNER (Trust Signals) -->
     <section class="trust-banner">
@@ -185,6 +224,44 @@
         </div>
     </section>
 
+    <!-- TRANSPARENT PRICING & PROCESS SECTION -->
+    <section class="pricing-process" id="pricing">
+        <div class="pricing-container">
+            <h2 class="section-title">Transparent Pricing & Process</h2>
+            <div class="pricing-grid">
+                <!-- Card 1 -->
+                <div class="pricing-card glass-card">
+                    <div class="pricing-icon">🔍</div>
+                    <h3>Free Diagnostic</h3>
+                    <p class="pricing-desc">We never charge just to look. Bring it in, and we'll tell you exactly what's
+                        wrong.</p>
+                    <div class="pricing-cost">Always Free</div>
+                </div>
+                <!-- Card 2 -->
+                <div class="pricing-card glass-card highlighted-card">
+                    <div class="highlight-glow"></div>
+                    <div class="pricing-icon">🔧</div>
+                    <h3>Starting Repairs</h3>
+                    <p class="pricing-desc">Premium OEM parts and expert labor. Prices vary by model and damage.</p>
+                    <div class="pricing-cost">From $49</div>
+                    <ul class="pricing-features">
+                        <li>Screens, Batteries, Ports</li>
+                        <li>Water Damage Recovery</li>
+                        <li>Same-day service available</li>
+                    </ul>
+                    <button class="glass-btn quote-btn" onclick="openQuoteModal()">Get Exact Quote</button>
+                </div>
+                <!-- Card 3 -->
+                <div class="pricing-card glass-card">
+                    <div class="pricing-icon">🛡️</div>
+                    <h3>Our Guarantee</h3>
+                    <p class="pricing-desc">Your repair is protected. If the part fails, we replace it at no cost.</p>
+                    <div class="pricing-cost">90-Day Warranty</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
     <!-- CUSTOMER REVIEWS SECTION -->
     <section class="reviews" id="reviews">
         <div class="reviews-container">
@@ -196,7 +273,15 @@
                     <div class="stars">★★★★★</div>
                     <p class="review-text">"Completely shattered my iPhone screen. Techno Whisper had it looking brand
                         new in under an hour. Highly recommend!"</p>
-                    <p class="reviewer-name">- Sarah M.</p>
+                    <div class="reviewer-profile">
+                        <div class="avatar-ring">
+                            <span class="avatar-initials">SM</span>
+                        </div>
+                        <div class="reviewer-details">
+                            <p class="reviewer-name">Sarah M.</p>
+                            <span class="verified-badge">✓ Verified Repair</span>
+                        </div>
+                    </div>
                 </div>
 
                 <!-- Review 2 -->
@@ -204,7 +289,15 @@
                     <div class="stars">★★★★★</div>
                     <p class="review-text">"Thought my laptop was dead after spilling coffee on it. They saved all my
                         data and replaced the motherboard. Life savers."</p>
-                    <p class="reviewer-name">- David L.</p>
+                    <div class="reviewer-profile">
+                        <div class="avatar-ring">
+                            <span class="avatar-initials">DL</span>
+                        </div>
+                        <div class="reviewer-details">
+                            <p class="reviewer-name">David L.</p>
+                            <span class="verified-badge">✓ Verified Repair</span>
+                        </div>
+                    </div>
                 </div>
 
                 <!-- Review 3 -->
@@ -212,12 +305,20 @@
                     <div class="stars">★★★★★</div>
                     <p class="review-text">"Fast, friendly, and fairly priced. Fixed my Samsung charging port while I
                         waited. Great service."</p>
-                    <p class="reviewer-name">- Michael T.</p>
+                    <div class="reviewer-profile">
+                        <div class="avatar-ring">
+                            <span class="avatar-initials">MT</span>
+                        </div>
+                        <div class="reviewer-details">
+                            <p class="reviewer-name">Michael T.</p>
+                            <span class="verified-badge">✓ Verified Repair</span>
+                        </div>
+                    </div>
                 </div>
             </div>
 
             <div class="reviews-cta">
-                <a href="#" class="cta-button google-review-btn" target="_blank" rel="noopener noreferrer">
+                <a href="#" id="google-review-link" class="cta-button google-review-btn">
                     <span class="google-icon">G</span> Leave a Review on Google
                 </a>
             </div>
@@ -246,7 +347,7 @@
                 </div>
                 <div class="footer-column">
                     <h4>Contact</h4>
-                    <a href="https://wa.me/13435758084" target="_blank" rel="noopener noreferrer">WhatsApp Us</a>
+                    <a href="#" onclick="openContactModal(); return false;" rel="noopener noreferrer">Contact Us</a>
                     <p class="footer-text-muted">Ottawa, ON</p>
                 </div>
             </div>
@@ -311,6 +412,55 @@
                     <span class="text">Send Request</span>
                 </button>
             </form>
+        </div>
+    </div>
+
+    <!-- CONTACT OPTIONS MODAL -->
+    <div id="contactModal" class="modal">
+        <div class="modal-bg-blobs"></div>
+        <div class="modal-content contact-modal-content">
+            <div class="color-splash"></div>
+            <span class="close-btn" onclick="closeContactModal()">&times;</span>
+            <h2 class="modal-title"><span>Contact</span> <span>Us</span></h2>
+            <p class="modal-subtitle">Choose how you'd like to reach out.</p>
+
+            <div class="divider"></div>
+            <div class="accent-dot"></div>
+
+            <div class="contact-options-container">
+                <a href="mailto:technowhisperr@gmail.com" class="contact-card">
+                    <div class="contact-icon">✉️</div>
+                    <div class="contact-details">
+                        <h3>Email Us</h3>
+                        <p>technowhisperr@gmail.com</p>
+                    </div>
+                </a>
+
+                <a href="#" onclick="openContactWhatsApp(); return false;" class="contact-card"
+                    rel="noopener noreferrer">
+                    <div class="contact-icon">📞</div>
+                    <div class="contact-details">
+                        <h3>Phone Number</h3>
+                        <p>Call or Message us directly</p>
+                    </div>
+                </a>
+            </div>
+
+            <!-- WhatsApp QR Code Section -->
+            <div class="qr-code-section">
+                <div class="divider qr-divider"></div>
+                <h3 class="qr-title">Or Scan to Chat</h3>
+                <p class="qr-subtitle">Open WhatsApp on your phone and scan the code below to message us instantly.</p>
+
+                <div class="qr-card">
+                    <div class="card-glow-bg qr-glow"></div>
+                    <div class="card-border-frame qr-frame"></div>
+                    <div class="qr-container">
+                        <img src="assets/whatsapp-qr.jpg" alt="WhatsApp QR Code" class="qr-image"
+                            onerror="this.onerror=null; this.src='assets/placeholder_logo.png'; this.alt='QR Code Missing: Please save whatsapp-qr.jpg to assets folder';">
+                    </div>
+                </div>
+            </div>
         </div>
     </div>
 

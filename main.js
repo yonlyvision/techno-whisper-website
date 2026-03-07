@@ -118,23 +118,24 @@ function loadTransparentLogo(canvasId, imgSrc) {
 
 
 // Modal Logic
-const modal = document.getElementById("quoteModal");
+const quoteModal = document.getElementById("quoteModal");
+const contactModal = document.getElementById("contactModal");
 
 function openQuoteModal() {
-    modal.style.display = "flex";
+    quoteModal.style.display = "flex";
 
     // GSAP Entry Animations
-    gsap.fromTo(".modal-content",
+    gsap.fromTo("#quoteModal .modal-content",
         { y: 60, opacity: 0 },
         { y: 0, opacity: 1, duration: 1.2, ease: "power4.out" }
     );
 
-    gsap.fromTo(".modal-title span",
+    gsap.fromTo("#quoteModal .modal-title span",
         { y: 40, opacity: 0 },
         { y: 0, opacity: 1, stagger: 0.12, delay: 0.3, duration: 1, ease: "power4.out" }
     );
 
-    gsap.fromTo(".form-group",
+    gsap.fromTo("#quoteModal .form-group",
         { y: 20, opacity: 0 },
         { y: 0, opacity: 1, stagger: 0.1, delay: 0.6, duration: 0.8, ease: "power3.out" }
     );
@@ -145,11 +146,41 @@ function openQuoteModal() {
 }
 
 function closeQuoteModal() {
-    modal.style.display = "none";
+    quoteModal.style.display = "none";
     document.getElementById("quoteForm").reset();
 
     // Reset magnetic tilt when closing
-    const content = modal.querySelector('.modal-content');
+    const content = quoteModal.querySelector('.modal-content');
+    if (content) {
+        content.style.transform = `scale(1) rotateX(0deg) rotateY(0deg) translate(0px, 0px)`;
+    }
+}
+
+function openContactModal() {
+    contactModal.style.display = "flex";
+
+    // GSAP Entry Animations
+    gsap.fromTo("#contactModal .modal-content",
+        { y: 60, opacity: 0 },
+        { y: 0, opacity: 1, duration: 1.2, ease: "power4.out" }
+    );
+
+    gsap.fromTo("#contactModal .modal-title span",
+        { y: 40, opacity: 0 },
+        { y: 0, opacity: 1, stagger: 0.12, delay: 0.3, duration: 1, ease: "power4.out" }
+    );
+
+    gsap.fromTo("#contactModal .contact-card",
+        { y: 20, opacity: 0 },
+        { y: 0, opacity: 1, stagger: 0.1, delay: 0.5, duration: 0.8, ease: "power3.out" }
+    );
+}
+
+function closeContactModal() {
+    contactModal.style.display = "none";
+
+    // Reset magnetic tilt when closing
+    const content = contactModal.querySelector('.modal-content');
     if (content) {
         content.style.transform = `scale(1) rotateX(0deg) rotateY(0deg) translate(0px, 0px)`;
     }
@@ -157,14 +188,16 @@ function closeQuoteModal() {
 
 // Close modal when clicking outside of the content
 window.onclick = function (event) {
-    if (event.target === modal) {
+    if (event.target === quoteModal) {
         closeQuoteModal();
+    } else if (event.target === contactModal) {
+        closeContactModal();
     }
 }
 
 // Magnetic Modal Interaction (Translating GSAP to Vanilla)
-const modalContent = document.querySelector(".modal-content");
-if (modalContent) {
+const modalContents = document.querySelectorAll(".modal-content");
+modalContents.forEach((modalContent) => {
     modalContent.addEventListener("mousemove", (e) => {
         const r = modalContent.getBoundingClientRect();
         // Calculate mouse position relative to center of the card
@@ -186,7 +219,7 @@ if (modalContent) {
         modalContent.style.transition = "transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1)";
         modalContent.style.transform = `scale(1) rotateX(0deg) rotateY(0deg) translate(0px, 0px)`;
     });
-}
+});
 
 // Generate payload according to Schema
 function generateWhatsAppLink(event) {
@@ -298,6 +331,19 @@ document.onkeydown = function (e) {
         return false;
     }
 };
+
+// =====================================
+// Google Review Link Handler
+// =====================================
+document.addEventListener('DOMContentLoaded', () => {
+    const reviewBtn = document.getElementById('google-review-link');
+    if (reviewBtn) {
+        reviewBtn.addEventListener('click', (e) => {
+            e.preventDefault();
+            window.open("https://g.page/r/CbyxocXOsGZeEBM/review", "_blank", "noopener,noreferrer");
+        });
+    }
+});
 // =====================================
 // Hero WebGL Nebula Background
 // =====================================
